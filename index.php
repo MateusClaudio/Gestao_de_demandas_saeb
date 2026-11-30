@@ -86,8 +86,8 @@
         <div id='calendar'></div>
     </div>
 
-    <script src="dist/index.global.min.js"></script>
-    <script src="core/locales/pt-br.global.min.js"></script>
-    <script src="scripts/script.js"></script>
+    <script src="{{ asset('dist/index.global.min.js') }}"></script>
+    <script src="{{ asset('core/locales/pt-br.global.min.js') }}"></script>
+    <script src="{{ asset('JS/script.js') }}"></script>
 </body>
 </html>

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EventoRequest;
 use Illuminate\Http\Request;
 use App\Models\Evento;
+use Illuminate\Support\Facades\Log;
+use PDOException;
 
 # | get       | index()   | Lista registros 
 # | get       | create()  | Mostra formulário
@@ -19,7 +21,7 @@ class EventoController extends Controller
     public function index()
     {
         // Recupera os registros do BD
-        $eventos = Evento::orderByDesc('created_at')->get();
+        $eventos = Evento::orderBydesc('created_at')->get();
         
         # Apresenta o calendário (FullCalendar)
         return view('index', ['eventos' => $eventos]);
@@ -32,14 +34,15 @@ class EventoController extends Controller
         try {
             $evento = Evento::create($dados);
 
-            return redirect()->route('evento.index')->with('success', 'Agendamento salvo com sucesso!');
+            Log::info('Evento salvo: ', ['ID' => $dados->id] );
+            return redirect()->route('evento.index')->with('success', 'Agendamento salvo!');
+            
 
         } catch (PDOException $error) {
 
-            return back()->withInput()->with('error', 'Não foi possível salvar o agendamento. Tente novamente mais tarde');
+            Log::warning('Erro ao tentar salvar evento. Erro: ', $error->getMessage() );
+            return redirect()->route('evento.index')->with('error', 'Não foi possível salvar o agendamento. Tente novamente mais tarde.');
         }
-        
-        
     }
     
     public function update(EventoRequest $request, Evento $eventoSelecionado)
@@ -47,25 +50,42 @@ class EventoController extends Controller
         $dados = $request->validated();
 
         try {
-            $eventoSelecionado->update([
-                'title' => $request->title,
-                'start' => $request->start,
-                'end' => $request->end,
-            ]);
+            $eventoSelecionado->update($dados);
 
-            return redirect()->route('evento.index')->with('success', 'Agendamento atualizado com sucesso!');
+            if($request->wantsJson()){
+                
+                $request->session()->flash('success', 'Agendamento atualizado!');
+                return response()->json([
+                    'message' => 'Agendamento atualizado com sucesso!',
+                    'evento' => $eventoSelecionado
+                ]);
+
+            }
+        
+            Log::info('Evento atualizado: ', ['ID' => $dados->id]);
 
         } catch (PDOException $error) {
 
-            // Log::error('Erro ao tentar atualizar evento',['error' => $error->getMessage()]);
+            Log::info(' Não foi possível atualizar. Erro: ', $error->getMessage() );
 
-            return back()->withInput()->with('error', 'Não foi possível atualizar o agendamento. Tente novamente mais tarde');
+            $request->session()->flash('error', 'Não foi possível atualizar o agendamento. Tente novamente mais tarde.');
+            return response()->noContent(500);
+
         }
     }
 
-    public function destroy(Evento $eventoSelecionado) 
+    public function destroy(Request $request, Evento $eventoSelecionado) 
     {
-        $eventoSelecionado->delete();
-    }
+        try {
 
+            $eventoSelecionado->delete();
+            $request->session()->flash('success', 'Agendamento deletado!');
+            return response()->noContent();
+            
+        } catch (PDOException $error) {
+            $request->session()->flash('error','Não foi possível deletar o agendamento. Tente novamente mais tarde.');
+            return response()->noContent(500);
+        }
+
+    }
 }
