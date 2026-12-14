@@ -1,28 +1,29 @@
 <?php
-
-use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Http\Controllers\EventoController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Metódos Controladores 
-|--------------------------------------------------------------------------
-| get       | index()   | Lista registros 
-| get       | create()  | Mostra formulário
-| post      | store()   | Salva no banco
-| get       | show()    | Mostra registro
-| get       | edit()    | Carrega formulário p/ edição
-| put       | update()  | Atualiza os dados
-| delete    | destroy() | Remove os registros
+Route::get('/', function () {
+    return redirect()->route('dashboard');
+});
 
-*/
+Route::middleware('auth')->group(function () {
+    // Calendário de eventos (CRUD)
+    Route::get('/index-evento', [EventoController::class, 'index'])->name('evento.index');
+    Route::post('/store-evento', [EventoController::class, 'store'])->name('evento.store');
+    Route::put('/update-evento/{eventoSelecionado}', [EventoController::class, 'update'])->name('evento.update');
+    Route::delete('/destroy-evento/{eventoSelecionado}', [EventoController::class, 'destroy'])->name('evento.destroy');
 
-Route::get('/', [EventoController::class, 'index']);
+    // Rotas do Breeze
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->middleware('verified')->name('dashboard');
 
-Route::get('/index-evento', [EventoController::class, 'index'])->name('evento.index');
-Route::get('/create-evento', [EventoController::class, 'create'])->name('evento.create');
-Route::post('/store-evento', [EventoController::class, 'store'])->name('evento.store');
-Route::get('/show-evento', [EventoController::class, 'show'])->name('evento.show');
-Route::get('/edit-evento/{eventoSelecionado}', [EventoController::class, 'edit'])->name('evento.edit');
-Route::put('/update-evento/{eventoSelecionado}', [EventoController::class, 'update'])->name('evento.update');
-Route::delete('/destroy-evento/{eventoSelecionado}', [EventoController::class, 'destroy'])->name('evento.destroy');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
