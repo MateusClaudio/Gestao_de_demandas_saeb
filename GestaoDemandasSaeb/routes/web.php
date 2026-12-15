@@ -16,9 +16,8 @@ Route::get('/', function () {
     Route::delete('/destroy-evento/{eventoSelecionado}', [EventoController::class, 'destroy'])->name('evento.destroy');
 
     // Rotas do Breeze
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [EventoController::class, 'index']
+    )->name('dashboard');
     // ->middleware('verified')->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -7,3 +7,4 @@ Alpine.plugin(mask)
 Alpine.start();
 
 import './calendar.js';
+import './sideBar.js';

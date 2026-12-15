@@ -24,7 +24,7 @@ class EventoController extends Controller
         $eventos = Evento::orderBydesc('created_at')->get();
         
         # Apresenta o calendário (FullCalendar)
-        return view('index', ['eventos' => $eventos]);
+        return view('dashboard', ['eventos' => $eventos]);
     }
        
     public function store(EventoRequest $request)

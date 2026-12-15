@@ -1,18 +1,6 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="format-detection" content="telephone=no">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RegistraAI</title>
+@props(['eventos'])
 
-    <!-- Carrega o SCSS e JS via Vite -->
-    @vite(['resources/css/app.scss', 'resources/js/app.js'])
-
-</head>
-<body>
-    <div class="modal fade"
+<div class="modal fade"
     id="modalEvento"
     tabindex="-1"
     data-validation-errors="{{ $errors->any() ? 'true' : 'false' }}"
@@ -141,7 +129,8 @@
         </div>
     </div>
 
+@push('scripts')
     <script src="{{ asset('dist/index.global.min.js') }}"></script>
     <script src="{{ asset('core/locales/pt-br.global.min.js') }}"></script>
-</body>
-</html>
+@endpush
+

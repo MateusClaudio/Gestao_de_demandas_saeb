@@ -7,8 +7,6 @@ export default defineConfig({
             input: [
                 'resources/css/app.scss', 
                 'resources/js/app.js',
-                'resources/js/sideBar.js',
-                'resources/js/custom.js',
             ],
             refresh: true,
         }),

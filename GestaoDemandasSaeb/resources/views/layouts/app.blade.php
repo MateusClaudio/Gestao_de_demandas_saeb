@@ -12,11 +12,10 @@
         @vite([
             'resources/css/app.scss', 
             'resources/js/app.js',
-            'resources/js/sideBar.js', 
-            'resources/js/custom.js'
             ])
     </head>
     <body class="bg-light">
+
         <div class="min-vh-100">
             {{-- Inclui o cabeçalho da página --}}
             {{-- @include('layouts.navigation') --}}
@@ -35,5 +34,7 @@
                 {{ $slot }}
             </main>
         </div>
+
+        @stack('scripts')
     </body>
 </html>

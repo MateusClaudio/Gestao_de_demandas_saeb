@@ -3,6 +3,17 @@
     background-color: var(--color-icon);
 }
 
+.dashboard_content {
+    flex: 1;
+    min-width: 0;
+}
+
+#calendar {
+    max-width: 1000px;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
 .sideBar {
     display: flex;
     height: 100vh;
