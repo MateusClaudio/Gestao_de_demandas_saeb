@@ -68,9 +68,6 @@
                         <span>Deletar</span>
                     </button>
                     <button type="submit" class="btn btn-success">Salvar</button>
-
-                    
-                    
                 </div>
                 </form>
             </div>
