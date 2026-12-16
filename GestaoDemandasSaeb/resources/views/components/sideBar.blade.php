@@ -3,7 +3,7 @@
             <div class="sideBar_content">
                 <ul id="side_items">
 
-                     <li class="side-item">
+                     <li class="side-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
                             <a href="{{ route('profile.edit') }}" class="nav-link">
                                 <i class="fa-solid fa-circle-user"></i>
                                 <span class="item_description">
@@ -12,7 +12,7 @@
                             </a>
                     </li> 
 
-                    <li class="side-item">
+                    <li class="side-item {{ request()->routeIs('evento.*', 'dashboard') ? 'active' : '' }}">
                             <a href="{{ route('evento.index') }}" class="nav-link">
                                 <i class="fa-regular fa-calendar-days"></i>
                                 <span class="item_description">
@@ -21,8 +21,8 @@
                             </a>
                     </li> 
 
-                    <li class="side-item active">
-                            <a href="{{ route('evento.index') }}" class="nav-link">
+                    <li class="side-item {{ request()->routeIs('course.*') ? 'active' : '' }}">
+                            <a href="{{ route('course.iframe') }}" class="nav-link">
                                 <i class="fa-solid fa-shuffle"></i>
                                 <span class="item_description">
                                     Cursos
@@ -37,11 +37,14 @@
             </div>
 
             <div id="logout">
-                <button id="logout_btn">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span class="item_description">
-                        Sair
-                    </span>
-                </button>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" id="logout_btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="item_description">
+                            Sair
+                        </span>
+                    </button>
+                </form>
             </div>
         </div>

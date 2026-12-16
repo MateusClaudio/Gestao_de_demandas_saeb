@@ -1,5 +1,4 @@
 <x-app-layout>
-    <div class="container_app py-0 d-flex">
         <div class="container d-none" id="container_welcome">
             <div class="card border-0 shadow-sm rounded-3 mb-4 text-white" style="background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);">
                 <div class="card-body p-4 p-md-5">
@@ -54,13 +53,6 @@
 
         </div>
 
-<x-sideBar />
-
-        <div class="dashboard_content p-5">
-            <h1>Calendário</h1>
-            <x-index :eventos="$eventos" />
-        </div>
-        
-
-    </div>
+        <h1>Calendário</h1>
+        <x-index :eventos="$eventos" />
 </x-app-layout>

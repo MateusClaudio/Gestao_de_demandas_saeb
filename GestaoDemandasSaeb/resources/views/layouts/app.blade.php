@@ -9,10 +9,7 @@
         <title>{{ config('app.name', 'Guia de estudo - CTI') }}</title>
 
         <!-- Scripts -->
-        @vite([
-            'resources/css/app.scss', 
-            'resources/js/app.js',
-            ])
+        @vite(['resources/css/app.scss','resources/js/app.js',])
     </head>
     <body class="bg-light">
 
@@ -20,19 +17,18 @@
             {{-- Inclui o cabeçalho da página --}}
             {{-- @include('layouts.navigation') --}}
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow-sm">
-                    <div class="container py-4">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <!-- Shell: moldura compartilhada por todas as paginas -->
+            <div class="container_app py-0 d-flex">
+                <x-sideBar />
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+                <main class="dashboard_content p-5">
+                    @isset($header)
+                        {{ $header }}
+                    @endisset
+
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
 
         @stack('scripts')

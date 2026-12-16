@@ -11,16 +11,18 @@
         @vite(['resources/css/app.scss', 'resources/js/app.js'])
     </head>
     <body class="bg-light">
-        <div class="d-flex flex-column align-items-center justify-content-center min-vh-100 py-4 px-3">
-            <div class="mb-3">
-                <a href="/">
-                    <x-application-logo style="width: 4rem; height: 4rem;" class="text-secondary" />
+        <div class="auth-split">
+            <div class="auth-split__brand">
+                <a href="/" class="auth-split__logo">
+                    <x-application-logo class="application-logo" />
                 </a>
             </div>
 
-            <div class="card shadow-sm border-0" style="width: 100%; max-width: 26rem;">
-                <div class="card-body p-4">
-                    {{ $slot }}
+            <div class="auth-split__form">
+                <div class="card shadow-sm border-0 w-100" style="max-width: 26rem;">
+                    <div class="card-body p-4">
+                        {{ $slot }}
+                    </div>
                 </div>
             </div>
         </div>
