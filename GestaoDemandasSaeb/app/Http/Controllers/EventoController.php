@@ -34,7 +34,7 @@ class EventoController extends Controller
         try {
             $evento = Evento::create($dados);
 
-            Log::info('Evento salvo: ', ['ID' => $dados->id] );
+            Log::info('Evento salvo: ', ['ID' => $evento->id] );
             return redirect()->route('evento.index')->with('success', 'Agendamento salvo!');
             
 
@@ -62,7 +62,7 @@ class EventoController extends Controller
 
             }
         
-            Log::info('Evento atualizado: ', ['ID' => $dados->id]);
+            Log::info('Evento atualizado: ', ['ID' => $eventoSelecionado->id]);
 
         } catch (PDOException $error) {
 
