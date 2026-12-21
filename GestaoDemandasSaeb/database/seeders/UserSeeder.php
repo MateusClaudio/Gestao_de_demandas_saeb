@@ -18,6 +18,7 @@ class UserSeeder extends Seeder
             $superAdmin = User::create([
                 'name' => 'Mateus',
                 'email' => 'mateusclaudio.dev@gmail.com',
+                'matricula' => '92191497',
                 'email_verified_at' => now(),
                 'password' => Hash::make('123456a', ['rounds' => 12]),
             ]);
