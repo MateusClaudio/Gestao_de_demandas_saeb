@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Curso extends Model
 {
+    protected $table = 'cursos';
+
     protected $fillable = ['nome', 'categoria_id', 'status_id', 'carga_horaria'];
 
     protected function casts(): array
@@ -15,6 +17,12 @@ class Curso extends Model
         return [
             'carga_horaria' => 'float',
         ];
+    }
+
+    // Um curso pode ter vários links de cursos
+    public function linksCursos(): BelongsToMany
+    {
+        return $this->belongsToMany(LinksCurso::class, 'curso_link_curso', 'curso_id', 'link_curso_id', 'id', 'id');
     }
 
     public function categoria(): BelongsTo

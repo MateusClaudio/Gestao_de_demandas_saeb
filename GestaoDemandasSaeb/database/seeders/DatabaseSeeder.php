@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Inscrito;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -20,7 +21,7 @@ class DatabaseSeeder extends Seeder
             StatusSeeder::class,
             UserSeeder::class,
             CursoSeeder::class,
-            CursoUserSeeder::class,
+            InscritoSeeder::class,
             EventSeeder::class,
         ]);
     }

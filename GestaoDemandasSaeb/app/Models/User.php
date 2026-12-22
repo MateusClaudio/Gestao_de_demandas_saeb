@@ -32,8 +32,8 @@ class User extends Authenticatable implements MustVerifyEmail, CanResetPassword
     }
 
     // Um usuário pode ter vários eventos
-    // public function events()
-    // {
-    //     return $this->hasMany( related: Evento::class);
-    // }
+    public function events()
+    {
+        return $this->hasMany( related: Evento::class);
+    }
 }

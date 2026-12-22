@@ -18,10 +18,12 @@ use PDOException;
 class EventoController extends Controller
 {
     // Listar eventos salvos no banco de dados.
-    public function index()
+    public function index(Request $request)
     {
-        // Recupera os registros do BD
-        $eventos = Evento::orderBydesc('created_at')->get();
+        // Recupera apenas os eventos do usuário autenticado
+        $eventos = $request->user()->events()
+            ->orderBy('created_at', 'desc')
+            ->get();
         
         # Apresenta o calendário (FullCalendar)
         return view('dashboard', ['eventos' => $eventos]);
@@ -30,6 +32,7 @@ class EventoController extends Controller
     public function store(EventoRequest $request)
     {
         $dados = $request->validated();
+        $dados['user_id'] = $request->user()->id_users;
 
         try {
             $evento = Evento::create($dados);

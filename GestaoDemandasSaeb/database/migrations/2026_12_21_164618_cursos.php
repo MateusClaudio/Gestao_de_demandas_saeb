@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('cursos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('categoria_id')->constrained('categorias');
-            $table->foreignId('status_id')->constrained('status');
             $table->string('nome');
             $table->float('carga_horaria');
             $table->timestamps();
@@ -20,6 +19,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('Cursos');
+        Schema::dropIfExists('cursos');
     }
 };

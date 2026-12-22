@@ -10,11 +10,11 @@ class Evento extends Model
     protected $table = 'events';
 
     // Indica quais colunas podem ser cadastradas
-    protected $fillable = ['title', 'color', 'start', 'end'];
+    protected $fillable = ['user_id', 'title', 'color', 'start', 'end'];
 
     // Um evento pertence a um usuário
-    // public function user()
-    // {
-    //     return $this->belongsTo( related: User::class);
-    // }
+    public function user()
+    {
+        return $this->belongsTo( related: User::class);
+    }
 }

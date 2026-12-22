@@ -8,10 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('curso_user', function (Blueprint $table) {
+        Schema::create('inscritos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('curso_id')->constrained('cursos')->cascadeOnDelete();
             $table->unsignedInteger('user_id');
+            $table->foreignId('curso_id')->constrained('cursos');
+            $table->foreignId('status_id')->constrained('status');
+            $table->float('horas_estudadas');
             $table->timestamps();
 
             $table->foreign('user_id')
@@ -19,12 +21,12 @@ return new class extends Migration
                 ->on('users')
                 ->cascadeOnDelete();
 
-            $table->unique(['curso_id', 'user_id']);
+            $table->unique(['user_id', 'curso_id']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('Realiza');
+        Schema::dropIfExists('inscritos');
     }
 };
