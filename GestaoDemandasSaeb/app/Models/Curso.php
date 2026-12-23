@@ -37,7 +37,7 @@ class Curso extends Model
 
     public function usuarios(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'curso_user', 'curso_id', 'user_id', 'id', 'id_users')
+        return $this->belongsToMany(User::class, 'curso_user', 'curso_id', 'user_id', 'id')
             ->withTimestamps();
     }
 }

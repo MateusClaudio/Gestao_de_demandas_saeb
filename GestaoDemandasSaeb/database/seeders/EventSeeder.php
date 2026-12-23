@@ -13,7 +13,7 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
-        $idUser = DB::table('users')->where('email', 'mateusclaudio.dev@gmail.com')->value('id_users');
+        $idUser = DB::table('users')->where('email', 'mateusclaudio.dev@gmail.com')->value('id');
 
         DB::table('events')->upsert(
             [

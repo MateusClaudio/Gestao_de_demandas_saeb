@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EventoRequest;
 use Illuminate\Http\Request;
 use App\Models\Evento;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use PDOException;
 
@@ -32,7 +34,7 @@ class EventoController extends Controller
     public function store(EventoRequest $request)
     {
         $dados = $request->validated();
-        $dados['user_id'] = $request->user()->id_users;
+        $dados['user_id'] = $request->user()->id;
 
         try {
             $evento = Evento::create($dados);

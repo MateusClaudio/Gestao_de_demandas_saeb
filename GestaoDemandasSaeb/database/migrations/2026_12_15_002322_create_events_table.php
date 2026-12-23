@@ -13,17 +13,12 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('user_id');
+            $table->foreignId('user_id');
             $table->string('title');
             $table->string('color');
             $table->string('start');
             $table->string('end');
             $table->timestamps();
-
-            $table->foreign('user_id')
-                ->references('id_users')
-                ->on('users')
-                ->cascadeOnDelete();
         });
     }
 

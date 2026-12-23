@@ -19,6 +19,7 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@alpinejs/mask": "^3.17.6"
+        "@alpinejs/mask": "^3.17.6",
+        "apexcharts": "^8.10.1"
     }
 }

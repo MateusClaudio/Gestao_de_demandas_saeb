@@ -23,9 +23,18 @@
 
                     <li class="side-item {{ request()->routeIs('course.*') ? 'active' : '' }}">
                             <a href="{{ route('course.iframe') }}" class="nav-link">
-                                <i class="fa-solid fa-shuffle"></i>
+                                <i class="fa-solid fa-book"></i>
                                 <span class="item_description">
                                     Cursos
+                                </span>
+                            </a>
+                    </li>
+
+                    <li class="side-item {{ request()->routeIs('performance.*') ? 'active' : '' }}">
+                            <a href="{{ route('performance.containerGrafico') }}" class="nav-link">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span class="item_description">
+                                    Performance
                                 </span>
                             </a>
                     </li>
